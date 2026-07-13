@@ -5,7 +5,7 @@ let styleSelect = document.getElementById("styleSelect")
 let savedStyle = localStorage.getItem("roomStyle")
 if (savedStyle) {
     styleSelect.value = savedStyle
-    console.log('Loaded saved style: ' ${savedStyle})
+    console.log(`Loaded saved style: ${savedStyle}`)
 }
 
 styleBtn.addEventListener("click", function() {
