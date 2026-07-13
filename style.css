@@ -302,6 +302,14 @@ a:hover {
     .about, .vibe, .furniture, .inspiration, .goals {
         padding: 40px 20px;
     }
+
+    #styleSelect {
+        font-size: 16px;
+    }
+
+    #styleBtn {
+        width: 100%;
+    }
 }
 
 #styleTip {
