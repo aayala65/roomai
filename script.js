@@ -2,24 +2,30 @@ let styleBtn = document.getElementById("styleBtn")
 let styleTip = document.getElementById("styleTip")
 let styleSelect = document.getElementById("styleSelect")
 
-let savedStyle = localStorage.getItem("roomStyle")
-if (savedStyle) {
-    styleSelect.value = savedStyle
-    console.log(`Loaded saved style: ${savedStyle}`)
+let savedProfile = localStorage.getItem("roomProfile")
+let roomProfile = savedProfile ? JSON.parse(savedProfile) : {
+    style: "",
+    budget: 0,
+    furniture:["bed", "closet", "desk", "lamp", "bookshelf"]
+}
+
+if (roomProfile.style) {
+    styleSelect.value = roomProfile.style
+    console.log (`Loaded saved profile: ${roomProfile.style}`)
 }
 
 styleBtn.addEventListener("click", function() {
-    let roomStyle = styleSelect.value
+    roomProfile.style = styleSelect.value
 
-    localStorage.setItem("roomStyle", roomStyle)
+    localStorage.setItem("roomProfile", JSON.stringify(roomProfile))
 
-    if (roomStyle === "Japandi") {
+    if (roomProfile.style === "Japandi") {
         styleTip.textContent = "Tip: Natural materials, neutral tones, and nothing unnecessary."
-    } else if (roomStyle === "Modern") {
+    } else if (roomProfile.style === "Modern") {
         styleTip.textContent = "Tip: Clean lines, bold accents, and functional furniture."
-    } else if (roomStyle === "Minimalist") {
+    } else if (roomProfile.style === "Minimalist") {
         styleTip.textContent = "Tip: Every object earns its place. Remove before you add."
-    } else if (roomStyle === "Bohemian") {
+    } else if (roomProfile.style === "Bohemian") {
         styleTip.textContent = "Tip: Layer textures, mix patterns, and prioritize comfort."
     } else {
         styleTip.textContent = "Please select a style to get your tip."
